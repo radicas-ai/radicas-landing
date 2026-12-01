@@ -12,7 +12,10 @@ cp .env.example .env.local   # fill in the values below
 pnpm dev                     # http://localhost:3000
 ```
 
-`pnpm build` produces the production build; `pnpm typecheck` runs `tsc --noEmit`.
+`pnpm build` produces the production build; `pnpm typecheck` runs `tsc --noEmit`. There is no
+lint script: `next lint` was removed in Next 16 and `eslint-config-next` is not a dependency.
+
+New Mac: follow [`tools/handover/SETUP.md`](https://github.com/radicas-ai/radicas-nursery/blob/main/tools/handover/SETUP.md) in the nursery.
 
 ## Environment
 
@@ -69,3 +72,11 @@ GA4 loads via `@next/third-parties` only when `NEXT_PUBLIC_GA_ID` is set. Custom
 
 Vercel-ready. Set the environment variables in the project settings; the App Router lead handler
 runs on the Node.js runtime.
+
+Deploy with the Vercel CLI from the Hobby account that owns the project (`.vercel` stays ignored):
+
+```bash
+vercel link                # once per checkout
+vercel deploy              # preview
+vercel deploy --prod       # production
+```
